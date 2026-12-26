@@ -1113,6 +1113,29 @@
     `;
   }
 
+  function ensureFallbackBackdrop() {
+    let bd = document.getElementById("dialog-fallback-backdrop");
+    if (!bd) {
+      bd = document.createElement("div");
+      bd.id = "dialog-fallback-backdrop";
+      bd.className = "dialog-fallback-backdrop";
+      bd.addEventListener("click", closeDialog);
+      document.body.appendChild(bd);
+    }
+    return bd;
+  }
+
+  function closeDialog() {
+    const dialog = document.getElementById("reader-dialog");
+    if (!dialog) return;
+    if (typeof dialog.close === "function" && dialog.open) {
+      dialog.close();
+    }
+    dialog.classList.remove("is-fallback-open");
+    const bd = document.getElementById("dialog-fallback-backdrop");
+    if (bd) bd.classList.remove("is-open");
+  }
+
   function openArticle(articleId) {
     const article = DATA.articles.find((a) => a.id === articleId);
     const dialog = document.getElementById("reader-dialog");
@@ -1127,12 +1150,18 @@
         更多实战复盘与后续更新同步发布在 公众号「谬误u」、抖音「谬误.AI」与 X。
       </div>
     `;
-    dialog.showModal();
+    if (typeof dialog.showModal === "function") {
+      try {
+        dialog.showModal();
+        return;
+      } catch (_) {}
+    }
+    ensureFallbackBackdrop().classList.add("is-open");
+    dialog.classList.add("is-fallback-open");
   }
 
   function render() {
-    const dialog = document.getElementById("reader-dialog");
-    if (dialog && dialog.open) dialog.close();
+    closeDialog();
     const main = document.getElementById("app-main");
     if (!main) return;
 
@@ -1226,19 +1255,28 @@
       btn.addEventListener("click", () => navigate(btn.dataset.nav));
     });
 
-    document.getElementById("brand-home")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      navigate("");
-    });
+    const brandHome = document.getElementById("brand-home");
+    if (brandHome) {
+      brandHome.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigate("");
+      });
+    }
 
-    document.getElementById("header-cta")?.addEventListener("click", () => {
-      navigate("contact");
-    });
+    const headerCta = document.getElementById("header-cta");
+    if (headerCta) {
+      headerCta.addEventListener("click", () => {
+        navigate("contact");
+      });
+    }
 
-    document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
-      state.mobileMenuOpen = !state.mobileMenuOpen;
-      updateMobileDrawer();
-    });
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => {
+        state.mobileMenuOpen = !state.mobileMenuOpen;
+        updateMobileDrawer();
+      });
+    }
 
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
       btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn));
@@ -1246,11 +1284,15 @@
 
     const dialog = document.getElementById("reader-dialog");
     if (dialog) {
-      document.getElementById("dialog-close")?.addEventListener("click", () => {
-        dialog.close();
-      });
+      const dialogClose = document.getElementById("dialog-close");
+      if (dialogClose) {
+        dialogClose.addEventListener("click", closeDialog);
+      }
       dialog.addEventListener("click", (ev) => {
-        if (ev.target === dialog) dialog.close();
+        if (ev.target === dialog) closeDialog();
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") closeDialog();
       });
     }
 
