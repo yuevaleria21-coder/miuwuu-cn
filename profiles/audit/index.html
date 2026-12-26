@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>谬误与真理</title>
+    <meta
+      name="description"
+      content="谬误与真理——谬误的个人学习与读书随笔站，记录平时用 AI 整理笔记、顺手做桌面效率小工具的过程与思考。"
+    />
+    <link rel="canonical" href="https://www.miuwuu.cn/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="谬误与真理" />
+    <meta property="og:title" content="谬误与真理" />
+    <meta
+      property="og:description"
+      content="谬误的个人学习与读书随笔站，记录平时用 AI 整理笔记、顺手做桌面效率小工具的过程与思考。"
+    />
+    <meta property="og:url" content="https://www.miuwuu.cn/" />
+    <meta property="og:image" content="https://www.miuwuu.cn/assets/share-cover.jpg" />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Structured Data for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.miuwuu.cn/#person",
+            "name": "谬误",
+            "url": "https://www.miuwuu.cn/",
+            "description": "记录日常 AI 学习心得、自用桌面效率小工具与查理·芒格读书随笔。",
+            "knowsAbout": [
+              "AI 辅助学习",
+              "个人知识整理",
+              "桌面效率小工具",
+              "读书与思考笔记"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.miuwuu.cn/#website",
+            "name": "谬误与真理",
+            "url": "https://www.miuwuu.cn/",
+            "inLanguage": "zh-CN",
+            "publisher": { "@id": "https://www.miuwuu.cn/#person" }
+          }
+        ]
+      }
+    </script>
+
+    <script src="./theme-init.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app-main">跳到正文</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-mark" id="brand-home" href="#/">谬误与真理</a>
+
+        <nav class="nav-pill" id="desktop-nav" aria-label="主导航"></nav>
+
+        <div class="header-actions">
+          <div class="theme-switch" role="group" aria-label="显示模式">
+            <button
+              class="theme-btn"
+              type="button"
+              data-theme-btn="light"
+              aria-pressed="false"
+            >
+              ☀ 白
+            </button>
+            <button
+              class="theme-btn is-active"
+              type="button"
+              data-theme-btn="dark"
+              aria-pressed="true"
+            >
+              ☾ 暗
+            </button>
+          </div>
+          <button class="header-cta" id="header-cta" type="button">读随笔</button>
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="展开导航菜单"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <div class="mobile-drawer-links" id="mobile-drawer-links"></div>
+      </div>
+    </header>
+
+    <div class="page-frame">
+      <main id="app-main">
+        <!-- Fallback semantic content for crawlers and non-JS readers -->
+        <section class="section-band">
+          <h1>谬误与真理</h1>
+          <p>
+            你好，我是谬误。这里是我平时记录 AI 学习心得、顺手做的桌面效率小工具与读书随笔的个人笔记小站。
+          </p>
+          <p>
+            主要栏目：日常学习记录、桌面小工具实验（本地笔记整理、镜头提词器、互动小作品）、读书与思考随笔。
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-left" id="footer-left">
+        <span style="font-family: var(--font-serif); color: var(--text); font-size: 14px;">谬误与真理</span>
+        <span id="footer-copy-year">© 2026–2027 谬误与真理</span>
+        <a
+          href="https://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: underline; text-underline-offset: 3px;"
+        >
+          粤ICP备2026210717号-1
+        </a>
+        <span id="footer-mps-slot"></span>
+      </div>
+      <div class="footer-links" id="footer-links">
+        <a href="#/">首页</a>
+        <a href="#/work">记录</a>
+        <a href="#/lab">实验室</a>
+        <a href="#/notes">文章</a>
+        <a href="#/about">关于</a>
+      </div>
+    </footer>
+
+    <!-- Native Modal Reader Dialog -->
+    <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="dialog-meta">
+      <div class="dialog-header">
+        <span
+          id="dialog-meta"
+          style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);"
+        ></span>
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭窗口">
+          ✕
+        </button>
+      </div>
+      <div class="dialog-body" id="dialog-content"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./site-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
